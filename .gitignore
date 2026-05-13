@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build/test output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Pi/local environment
+.pi/
+.agents/
+
+# Logs/temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.DS_Store
+*.swp
+*.swo
+.tmp/
+tmp/
+.sem/
+.worktrees/
+subagent-artifacts/
+.playwright-cli/
+
+# Secrets
+.env
+.env.*
+!.env.example
