@@ -88,6 +88,22 @@ point here. Tiny detail, wildly important.
 The companion extension is injected automatically by the `pie` CLI with
 `pi -e <package-root>/extensions/pie.ts`.
 
+## Runtime environment contract
+
+When `pie` launches `pi`, it exports a small runtime contract for other
+extensions:
+
+- `PI_PIE_ROOT` — shared pie root
+- `PI_PIE_ENV` — active environment name
+- `PI_PIE_ENV_DIR` — absolute path to `<root>/environments/<env>`
+- `PI_PIE_ENV_FILE` — sticky cwd environment file path
+- `PI_CODING_AGENT_DIR` — environment-local agent dir already pointed at the
+  active environment
+
+Extensions should treat `PI_PIE_ENV` as authoritative when present and may
+derive the environment name from `PI_PIE_ENV_DIR` / `PI_CODING_AGENT_DIR` when
+those point at `.../environments/<name>`.
+
 ## Directory model
 
 Default root:

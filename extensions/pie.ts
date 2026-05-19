@@ -1,20 +1,14 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { runEnvCommand } from "../src/env-commands.js";
-import { appendPieSystemReminder, type PieSystemReminderInfo } from "../src/prompt.js";
-import {
-  getEnvironmentNameFromAgentDir,
-  getSessionEnvironmentFile,
-  resolvePieRootFromEnv,
-} from "../src/paths.js";
+import { appendPieSystemReminder } from "../src/prompt.js";
+import { resolvePieRootFromEnv } from "../src/paths.js";
+import { resolvePieRuntimeInfo } from "../src/runtime-info.js";
 
 function splitArgs(args: string): string[] {
   return args.trim().length === 0 ? [] : args.trim().split(/\s+/);
 }
 
-function resolveInfo(pi: ExtensionAPI, ctx: { cwd: string; sessionManager?: unknown }): PieSystemReminderInfo {
-  const rootDir = resolvePieRootFromEnv(process.env);
-  const envDir = process.env.PI_PIE_ENV_DIR || process.env.PI_CODING_AGENT_DIR;
-  const envName = process.env.PI_PIE_ENV || getEnvironmentNameFromAgentDir(envDir);
+function resolveInfo(pi: ExtensionAPI, ctx: { cwd: string; sessionManager?: unknown }) {
   const sessionManager = ctx.sessionManager as
     | {
         getSessionId?: () => string;
@@ -22,17 +16,12 @@ function resolveInfo(pi: ExtensionAPI, ctx: { cwd: string; sessionManager?: unkn
       }
     | undefined;
 
-  return {
-    envName,
-    envDir,
-    rootDir,
-    stickyEnvFile: process.env.PI_PIE_ENV_FILE || getSessionEnvironmentFile(rootDir, ctx.cwd),
+  return resolvePieRuntimeInfo(process.env, {
+    cwd: ctx.cwd,
     sessionId: sessionManager?.getSessionId?.(),
     sessionName: pi.getSessionName?.(),
     sessionFile: sessionManager?.getSessionFile?.(),
-    cwd: ctx.cwd,
-    launchedThroughPie: Boolean(process.env.PI_PIE_ENV || process.env.PI_PIE_ROOT),
-  };
+  });
 }
 
 function emitCommandOutput(

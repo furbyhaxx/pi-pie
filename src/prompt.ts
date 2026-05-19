@@ -1,14 +1,6 @@
-export interface PieSystemReminderInfo {
-  envName: string | undefined;
-  envDir?: string;
-  rootDir?: string;
-  stickyEnvFile?: string;
-  sessionId?: string;
-  sessionName?: string;
-  sessionFile?: string;
-  cwd?: string;
-  launchedThroughPie?: boolean;
-}
+import type { PieRuntimeInfo } from "./runtime-info.js";
+
+export type PieSystemReminderInfo = PieRuntimeInfo;
 
 function formatLine(label: string, value: string | undefined): string | undefined {
   return value ? `- ${label}: ${value}` : undefined;
